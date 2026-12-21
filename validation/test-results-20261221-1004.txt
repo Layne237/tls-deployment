@@ -1,0 +1,62 @@
+==================================================
+ Group 12 - TLS tests on group12.local
+ Date: Mon Dec 21 10:04:37 AM WAT 2026    CA used: ca.crt
+==================================================
+
+1. HTTP -> HTTPS redirect
+  http://group12.local -> 301  Location: https://group12.local/
+  [PASS] Redirect 301 to HTTPS
+
+2. HTTPS page with a trusted certificate
+  https://group12.local -> 200
+  [PASS] HTTPS works, certificate accepted
+
+3. Certificate details
+  subject=C = CM, ST = Littoral, L = Douala, O = IUC Group 12, CN = group12.local
+  issuer=C = CM, ST = Littoral, L = Douala, O = IUC Group 12, CN = Group12 Root CA
+  notBefore=Dec 21 08:44:02 2026 GMT
+  notAfter=Dec 21 08:44:02 2027 GMT
+  [PASS] Certificate chain verified
+
+4. TLS versions
+  [PASS] TLS 1.3 accepted
+  [PASS] TLS 1.2 accepted
+  [PASS] TLS 1.1 refused by server
+  [PASS] TLS 1.0 refused by server
+
+5. Security headers
+  Server: nginx
+  Strict-Transport-Security: max-age=63072000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  [PASS] HSTS present
+  [PASS] X-Content-Type-Options present
+  [PASS] X-Frame-Options present
+  [PASS] Server version hidden
+
+6. Optional scanners
+  nmap ssl-enum-ciphers:
+    Starting Nmap 7.80 ( https://nmap.org ) at 2026-12-21 10:04 WAT
+    Nmap scan report for group12.local (192.168.29.81)
+    Host is up (0.063s latency).
+    
+    PORT    STATE SERVICE
+    443/tcp open  https
+    | ssl-enum-ciphers: 
+    |   TLSv1.2: 
+    |     ciphers: 
+    |       TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 (secp256r1) - A
+    |       TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A
+    |       TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 (secp256r1) - A
+    |     compressors: 
+    |       NULL
+    |     cipher preference: client
+    |_  least strength: A
+    
+    Nmap done: 1 IP address (1 host up) scanned in 1.23 seconds
+  testssl.sh not found (skip). Get it: git clone --depth 1 https://github.com/testssl/testssl.sh
+
+==================================================
+ SUMMARY: 11 passed, 0 failed
+ Full log saved in: test-results-20261221-1004.txt
+==================================================
