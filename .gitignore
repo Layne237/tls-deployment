@@ -1,0 +1,13 @@
+*.key
+*.pem
+*.p12
+*.pfx
+*.env
+.env.*
+*.pcap
+*.pcapng
+test-results-20261221-0923.txt
+test-results-20261221-0935.txt
+test-results-20261221-1202.txt
+__pycache__/
+.DS_Store
